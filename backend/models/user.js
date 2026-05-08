@@ -18,17 +18,34 @@ const userSchema = new Schema(
       default: "./avatar.png",
     },
     role: {
-      type: [String],
-      default: ["Subscriber"],
-      enum: ["Subscriber", "Instructor", "Admin"],
+      type: String,
+      enum: ["Student", "Teacher", "Homeroom_Teacher", "Admin"],
+      required: true,
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
     },
     confirmed: {
       type: Boolean,
       default: false,
     },
-    stripe_account_id: "",
-    stripe_seller: {},
-    stripeSession: {},
+    // Student-specific fields
+    grade: {
+      type: Number,
+      enum: [9, 10, 11, 12],
+    },
+    classSection: {
+      type: Schema.Types.ObjectId,
+      ref: "Class",
+    },
+    // Teacher-specific fields
+    assignedSubjects: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Subject",
+      },
+    ],
   },
   { timestamps: true }
 );

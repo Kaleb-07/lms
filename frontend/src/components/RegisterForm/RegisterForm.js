@@ -1,5 +1,4 @@
 import axios from 'axios';
-import PropTypes from 'prop-types'; // ES6
 import React, { useContext, useState, useEffect } from 'react';
 import { useHistory } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -22,7 +21,7 @@ const RegisterForm = () => {
 	const [password, setPassword] = useState('');
 	const [loading, setLoading] = useState(false);
 
-	const { state, dispatch } = useContext(Context);
+	const { state } = useContext(Context);
 	const { user } = state;
 
 	const router = useHistory();
@@ -66,7 +65,7 @@ const RegisterForm = () => {
 		<>
 			<Wrapper>
 				<Form autoComplete="off" onSubmit={handleSubmit}>
-					<Label for="name">Ingrese su Nombre</Label>
+					<Label htmlFor="name">Ingrese su Nombre</Label>
 					<Input
 						type="text"
 						name="name"
@@ -77,7 +76,7 @@ const RegisterForm = () => {
 						placeholder="Enter Name"
 						required
 					/>
-					<Label for="name">Ingrese su Apellido</Label>
+					<Label htmlFor="lastname">Ingrese su Apellido</Label>
 					<Input
 						type="text"
 						name="lastname"
@@ -88,7 +87,7 @@ const RegisterForm = () => {
 						placeholder="Enter Last Name"
 						required
 					/>
-					<Label for="email">Ingrese su Email</Label>
+					<Label htmlFor="email">Ingrese su Email</Label>
 					<Input
 						type="email"
 						name="email"
@@ -99,7 +98,7 @@ const RegisterForm = () => {
 						placeholder="Enter Email"
 						required
 					/>
-					<Label for="password">Ingrese su contraseña</Label>
+					<Label htmlFor="password">Ingrese su contraseña</Label>
 					<Input
 						type="password"
 						name="password"
@@ -126,12 +125,6 @@ const RegisterForm = () => {
 	);
 };
 
-RegisterForm.propTypes = {
-	handleSubmit: PropTypes.func.isRequired,
-	name: PropTypes.string.isRequired,
-	lastname: PropTypes.string.isRequired,
-	email: PropTypes.string.isRequired,
-	pass: PropTypes.string.isRequired,
-};
+RegisterForm.propTypes = {};
 
 export default RegisterForm;

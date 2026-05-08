@@ -1,5 +1,4 @@
 import axios from 'axios';
-import PropTypes from 'prop-types'; // ES6
 import React, { useContext, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Context } from '../../context';
@@ -70,7 +69,7 @@ const LoginForm = () => {
 		<>
 			<Wrapper>
 				<Form autoComplete="off" onSubmit={handleSubmit}>
-					<Label for="email">Ingrese su Email</Label>
+					<Label htmlFor="email">Ingrese su Email</Label>
 					<Input
 						type="email"
 						name="email"
@@ -81,7 +80,7 @@ const LoginForm = () => {
 						placeholder="Enter Email"
 						required
 					/>
-					<Label for="password">Ingrese su contraseña</Label>
+					<Label htmlFor="password">Ingrese su contraseña</Label>
 					<Input
 						type="password"
 						name="password"
@@ -108,10 +107,6 @@ const LoginForm = () => {
 	);
 };
 
-LoginForm.propTypes = {
-	handleSubmit: PropTypes.func.isRequired,
-	email: PropTypes.string.isRequired,
-	pass: PropTypes.string.isRequired,
-};
+LoginForm.propTypes = {};
 
 export default LoginForm;

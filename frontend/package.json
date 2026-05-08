@@ -20,13 +20,15 @@
 		"react-router-dom": "^5.3.0",
 		"react-scripts": "4.0.3",
 		"react-toastify": "^8.0.2",
+		"recharts": "^3.8.1",
 		"redux": "^4.1.1",
 		"redux-thunk": "^2.3.0",
+		"socket.io-client": "^4.8.3",
 		"styled-components": "^5.3.1",
 		"web-vitals": "^1.1.2"
 	},
 	"scripts": {
-		"start": "react-scripts start",
+		"dev": "set NODE_OPTIONS=--openssl-legacy-provider && react-scripts start",
 		"build": "react-scripts build",
 		"test": "react-scripts test",
 		"eject": "react-scripts eject"
@@ -48,8 +50,5 @@
 			"last 1 firefox version",
 			"last 1 safari version"
 		]
-	},
-	"devDependencies": {
-		"redux-devtools": "^3.7.0"
 	}
 }

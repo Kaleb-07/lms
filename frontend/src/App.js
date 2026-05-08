@@ -2,7 +2,6 @@ import i18next from 'i18next';
 import React from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { ThemeProvider } from 'styled-components';
-import { Provider } from './context';
 import { useTheme } from './hooks';
 import AppRouter from './routers/AppRouter';
 import global_en from './translations/en/global.json';
@@ -53,13 +52,11 @@ const themes = {
 function App() {
 	const [theme, toggleTheme] = useTheme();
 	return (
-		<Provider>
-			<I18nextProvider i18n={i18next}>
-				<ThemeProvider theme={themes[theme]}>
-					<AppRouter theme={theme} toggleTheme={toggleTheme} />
-				</ThemeProvider>
-			</I18nextProvider>
-		</Provider>
+		<I18nextProvider i18n={i18next}>
+			<ThemeProvider theme={themes[theme]}>
+				<AppRouter theme={theme} toggleTheme={toggleTheme} />
+			</ThemeProvider>
+		</I18nextProvider>
 	);
 }
 

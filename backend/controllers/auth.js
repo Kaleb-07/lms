@@ -1,6 +1,6 @@
 //importo el modelo de usuario
-import User from '../models/user';
-import { hashPassword, comparePassword } from '../utils/auth';
+import User from '../models/user.js';
+import { hashPassword, comparePassword } from '../utils/auth.js';
 import jwt from 'jsonwebtoken';
 
 export const register = async (req, res) => {
@@ -68,6 +68,15 @@ export const login = async (req, res) => {
 		if (!user) {
 			return res.status(400).send(`NO USER FOUND`);
 		}
+
+		// Check if user account is active (Requirement 2.5)
+		if (!user.isActive) {
+			return res.status(403).json({
+				success: false,
+				message: 'Account is deactivated',
+			});
+		}
+
 		//chequeo password
 		const match = await comparePassword(password, user.password);
 

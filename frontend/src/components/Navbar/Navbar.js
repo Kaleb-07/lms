@@ -1,11 +1,12 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BiMoon, BiSun } from 'react-icons/bi';
 import { FaBars, FaTimes, FaUserCircle } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import Arg from '../../assets/img/arg.svg';
 import Uk from '../../assets/img/uk.svg';
-import { Context } from '../../context';
+import { useSelector, useDispatch } from 'react-redux';
+import { logout as logoutAction, selectUser } from '../../store/slices/authSlice';
 import axios from 'axios';
 import {
 	Container,
@@ -29,9 +30,8 @@ const Navbar = ({ theme, toggleTheme }) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const toggling = () => setIsOpen(!isOpen);
 
-	const { state, dispatch } = useContext(Context);
-
-	const { user } = state;
+	const user = useSelector(selectUser);
+	const dispatch = useDispatch();
 
 	const extracted = process.browser && window.location.pathname;
 
@@ -44,10 +44,10 @@ const Navbar = ({ theme, toggleTheme }) => {
 	}, [extracted]);
 
 	const logout = async () => {
-		dispatch({ type: 'LOGOUT' });
+		dispatch(logoutAction());
 		window.localStorage.removeItem('user');
 		const { data } = await axios.get('/api/logout');
-		toast.success(`LOGIN SUCCESSFUL.`);
+		toast.success(`LOGOUT SUCCESSFUL.`);
 		router.push('/login');
 	};
 
@@ -64,6 +64,7 @@ const Navbar = ({ theme, toggleTheme }) => {
 				<Menu open={showMobileMenu} selectedKeys={[current]}>
 					<MenuItem>
 						<MenuItemLink
+							to="/"
 							onClick={() => setShowMobileMenu(!showMobileMenu)}
 						>
 							HOME
@@ -71,6 +72,7 @@ const Navbar = ({ theme, toggleTheme }) => {
 					</MenuItem>
 					<MenuItem>
 						<MenuItemLink
+							to="/"
 							onClick={() => setShowMobileMenu(!showMobileMenu)}
 						>
 							HOME

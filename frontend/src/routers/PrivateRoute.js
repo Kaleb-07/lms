@@ -1,12 +1,15 @@
 import React from "react";
 import { Redirect, Route } from "react-router";
+import { useSelector } from "react-redux";
+import { selectIsAuthenticated } from "../store/slices/authSlice";
 
 const PrivateRoute = ({ component: Component, ...rest }) => {
-  const user = null;
-  //const user = {id: 1, username: "luis"}
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  
   return (
-    // <Route {exact={props.exact} path={props.path} component={props.component}} />
-    <Route {...rest}>{user ? <Component /> : <Redirect to="/login" />}</Route>
+    <Route {...rest}>
+      {isAuthenticated ? <Component /> : <Redirect to="/login" />}
+    </Route>
   );
 };
 
